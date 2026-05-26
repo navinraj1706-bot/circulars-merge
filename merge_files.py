@@ -218,7 +218,7 @@ def process_xlsx():
     batch_num = 1
     skipped = 0
 
-    def flush_xlsx(batch, batch_num):
+    def flush_xlsx(batch, batch_num, batch_size):
         out = out_dir / f"merged_xlsx_{batch_num:04d}.xlsx"
         print(f"  Batch {batch_num}: {len(batch)} files, {human(batch_size)} → {out.name}")
         wb_out = openpyxl.Workbook()
@@ -251,7 +251,7 @@ def process_xlsx():
             continue
 
         if batch and batch_size + size > MAX_SIZE_B:
-            flush_xlsx(batch, batch_num)
+            flush_xlsx(batch, batch_num, batch_size)
             batch_num += 1
             batch, batch_size = [], 0
 
@@ -259,7 +259,7 @@ def process_xlsx():
         batch_size += size
 
     if batch:
-        flush_xlsx(batch, batch_num)
+        flush_xlsx(batch, batch_num, batch_size)
 
     print(f"  Done. {batch_num} merged file(s), {skipped} skipped.")
 
@@ -279,7 +279,7 @@ def process_csv():
     batch_num = 1
     skipped = 0
 
-    def flush_csv(batch, batch_num):
+    def flush_csv(batch, batch_num, batch_size):
         out = out_dir / f"merged_csv_{batch_num:04d}.csv"
         print(f"  Batch {batch_num}: {len(batch)} files, {human(batch_size)} → {out.name}")
         header_written = False
@@ -307,7 +307,7 @@ def process_csv():
             continue
 
         if batch and batch_size + size > MAX_SIZE_B:
-            flush_csv(batch, batch_num)
+            flush_csv(batch, batch_num, batch_size)
             batch_num += 1
             batch, batch_size = [], 0
 
@@ -315,7 +315,7 @@ def process_csv():
         batch_size += size
 
     if batch:
-        flush_csv(batch, batch_num)
+        flush_csv(batch, batch_num, batch_size)
 
     print(f"  Done. {batch_num} merged file(s), {skipped} skipped.")
 
@@ -339,7 +339,7 @@ def process_images():
     batch_num = 1
     skipped = 0
 
-    def flush_images(batch, batch_num):
+    def flush_images(batch, batch_num, batch_size):
         out = out_dir / f"merged_images_{batch_num:04d}.pdf"
         print(f"  Batch {batch_num}: {len(batch)} images, {human(batch_size)} → {out.name}")
         images = []
@@ -364,7 +364,7 @@ def process_images():
             continue
 
         if batch and (batch_pages + 1 > MAX_PAGES or batch_size + size > MAX_SIZE_B):
-            flush_images(batch, batch_num)
+            flush_images(batch, batch_num, batch_size)
             batch_num += 1
             batch, batch_pages, batch_size = [], 0, 0
 
@@ -373,7 +373,7 @@ def process_images():
         batch_size  += size
 
     if batch:
-        flush_images(batch, batch_num)
+        flush_images(batch, batch_num, batch_size)
 
     print(f"  Done. {batch_num} merged file(s), {skipped} skipped.")
 
