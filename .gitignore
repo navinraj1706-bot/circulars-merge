@@ -1,0 +1,9 @@
+Excel/
+Images/
+PDF/
+PowerPoint/
+Word/
+Merged/
+merge_log.txt
+__pycache__/
+*.pyc
